@@ -67,3 +67,16 @@ vcpkg_installed/
 # test output & cache
 Testing/
 .cache/
+
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+.ruff_cache/
+.DS_Store
+output/
+data/
+*.ply
+*.pt
+*.pth
+.env

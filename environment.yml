@@ -1,0 +1,18 @@
+name: effgs
+channels:
+  - pytorch
+  - defaults
+dependencies:
+  - python=3.7.13
+  - pip=22.3.1
+  - pytorch=1.12.1=*cuda11.6*
+  - torchvision=0.13.1=*cu116*
+  - cudatoolkit=11.6.2
+  - numpy=1.21.5
+  - pillow=9.4.0
+  - tqdm=4.64.1
+  - ninja
+  - setuptools
+  - wheel
+  - pip:
+      - plyfile==0.8.1
