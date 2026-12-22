@@ -45,75 +45,65 @@ EffGS improves the quality-efficiency trade-off of 3D Gaussian Splatting through
 - **[2026-12]** Our paper was accepted at **ICLR 2027**.
 - **[2026-10-01]** We released the [paper on arXiv](https://arxiv.org/abs/2609.39553).
 
-## Code
-
-This single-GPU implementation includes training, PLY export, held-out evaluation and CUDA extension sources.
-
 ## Installation
 
-Use Linux, an NVIDIA GPU, a compatible driver and C++ compiler, and a CUDA toolkit with NVCC. The environment file targets the historical Python 3.7 / PyTorch 1.12.1 / CUDA 11.6 runtime. The build example uses CUDA Toolkit 11.8. Adjust the toolkit path to your installation.
+Use Linux with an NVIDIA GPU and a compatible CUDA toolkit.
 
 ```bash
+git clone https://github.com/CypressLi01/EffGS.git
+cd EffGS
 conda env create -f environment.yml
 conda activate effgs
-export CUDA_HOME=/usr/local/cuda-11.8
-export PATH="$CUDA_HOME/bin:$PATH"
 bash scripts/install_extensions.sh
-python -m unittest discover -s tests -v
 ```
 
-For PyTorch 1.12 on an RTX 4090, leave `TORCH_CUDA_ARCH_LIST` unset for automatic detection or set it to `8.6+PTX`.
-
-The installer builds simple-knn, fused-ssim and `diff_gaussian_rasterization_effgs` from the bundled sources. Rebuild after changing the CUDA sources. The CUDA test checks masked counting, rendering and backpropagation. It is skipped on CPU-only hosts.
-
-## Data
-
-Use undistorted COLMAP PINHOLE or SIMPLE_PINHOLE cameras. Supply images, camera records and a training point cloud. COLMAP binary and text records are supported. The loader prefers points3D.ply, then points3D.bin, then points3D.txt.
+## Dataset organization
 
 ```text
-garden/
-  images_4/
-  sparse/0/{cameras.bin,images.bin,points3D.bin}
-
-Building/
-  train/images/
-  train/sparse/0/{cameras.bin,images.bin,points3D.bin}
-  test/images/
-  test/sparse/0/{cameras.bin,images.bin}
+data/
+├── mipnerf360/      # bicycle, garden, room, ...
+├── db/              # playroom, drjohnson
+├── tanksandtemples/ # truck, train
+├── mill19/          # Building, Rubble
+└── urban_scene_3d/  # Residence, Sci-Art
 ```
 
-A single COLMAP reconstruction holds out sorted image indices 0, 8, 16, ... for testing. Native train/test directories use the supplied splits. At least three training views with distinct camera centers are required.
+Download [Mip-NeRF 360](https://jonbarron.info/mipnerf360/) and the [Tanks & Temples and Deep Blending COLMAP data](https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/datasets/input/tandt_db.zip).
 
-| Scenes | Default image policy |
-|---|---|
-| bicycle, flowers, garden, stump, treehill | Prefer images_4, otherwise downsample images by 4 per axis |
-| room, counter, kitchen, bonsai | Prefer images_2, otherwise downsample images by 2 per axis |
-| truck, train, playroom, drjohnson | Use images with width capped at 1600 pixels |
-| building, rubble | Use native splits and images. Resize 4608 × 3456 inputs to 1152 × 864 and keep other sizes |
+For **Building** and **Rubble**, download [Mill-19](https://github.com/cmusatyalab/mega-nerf#mill-19). For **Residence** and **Sci-Art**, use the [UrbanScene3D V1 photos](https://github.com/Linxius/UrbanScene3D#urbanscene3d-v1) and [Mega-NeRF camera poses](https://github.com/cmusatyalab/mega-nerf#urban-scene-3d).
 
-Use `-i images -r 4` for original images with explicit 4× downsampling, or `-i images_4 -r 1` for pre-resized inputs. The factor applies to the selected folder. The city preset keeps RGB data in host memory.
+Follow [CityGaussian](https://github.com/Linketic/CityGaussian/blob/main/doc/data_preparation.md#prepare-mill19--urbanscene3d-datasets) to prepare all four scenes with the [precomputed COLMAP results](https://github.com/Linketic/CityGaussian/blob/main/doc/data_preparation.md#download-colmap-results). Use the scene names above, link `val` as `test`, and link each split’s `rgbs` as `images` if needed. Both `train/` and `test/` should contain `images/` and `sparse/0/`.
 
 ## Training and evaluation
 
-Run from the repository root. Use a separate empty output directory for each run.
+To help ensure convergence, EffGS uses **Auto** by default to stop training once PSNR stabilizes on the training views.
+
+### EffGS-Base
 
 ```bash
-bash scripts/scene.sh /data/garden 30000 --preset base --evaluate
-bash scripts/scene.sh /data/bicycle 30000 --preset big --evaluate
-bash scripts/scene.sh /data/room 35000 --evaluate
-bash scripts/scene.sh /data/flowers auto --effgs_max_iter 60000 --evaluate
-bash scripts/building.sh /data/Mill19/Building auto --evaluate
-bash scripts/rubble.sh /data/Mill19/Rubble 30000 -m output/rubble30 --evaluate
-python evaluate.py -m output/rubble30 --iteration 30000 --save-images
+bash scripts/scene.sh data/mipnerf360/room --evaluate
+bash scripts/scene.sh data/mipnerf360/room 30000 --evaluate
 ```
 
-Omitting the iteration argument selects auto. The output directory defaults to `output/<scene>_<preset>_<iterations>`. Training writes `config.json`, `stop.json` and `point_cloud/iteration_<step>/point_cloud.ply`. Auto also writes `monitor.json` and `trace.jsonl`. PLY exports are for rendering and do not contain optimizer state.
+### EffGS-Big
 
-Evaluation computes PSNR, SSIM and LPIPS on held-out views with 8-bit RGB predictions. See `test/iteration_<step>/metrics.json` and `per_view.json`. The first LPIPS evaluation downloads VGG and LPIPS weights if uncached. Use `python evaluate.py -m OUTPUT --skip-lpips` for an offline PSNR/SSIM run. Without `--iteration`, evaluation covers every saved PLY.
+```bash
+bash scripts/scene.sh data/mipnerf360/garden --preset big --evaluate
+```
 
-## EffGS hyperparameters
+### City-scale scenes
 
-Pass each option with a leading `--`. These settings are shared by Base, Big and city runs. For comparisons, keep the scene preset, resolution and train/test split fixed.
+```bash
+bash scripts/building.sh data/mill19/Building --evaluate
+bash scripts/rubble.sh data/mill19/Rubble --evaluate
+bash scripts/scene.sh data/urban_scene_3d/Residence --preset city --evaluate
+bash scripts/scene.sh data/urban_scene_3d/Sci-Art --preset city --evaluate
+```
+
+<details>
+<summary>EffGS hyperparameters</summary>
+
+Pass each option with a leading `--`.
 
 | Option | Default | Role and tuning |
 |---|---:|---|
@@ -126,17 +116,7 @@ Pass each option with a leading `--`. These settings are shared by Base, Big and
 | effgs_reset_interval | 1000 | Steps between beta resets during densification. Zero disables resets. |
 | effgs_min_gamma | 0.01 | Low-modulation cutoff for pruning candidates during densification. Increasing it admits more candidates. |
 
-### Implementation details
-
-The loss uses a scheduled signed difference of Gaussians on the rendered image. Density scoring uses a ground-truth mask at a fixed frequency setting of 50, together with pixel errors and a border condition. Ten views are drawn with replacement from three camera-distance groups. Densification uses integer pixel counts averaged over valid views. Growth precedes pruning, which includes size checks after the first opacity reset.
-
-Training starts at step 2. Modulation is learned through rendering without a separate modulation penalty. PLY files store base scales. The convergence monitor and reloaded models both use unit modulation. Late pruning is scheduled at 33k, 36k, 39k and 42k if training reaches those steps.
-
-### Automatic stopping
-
-The monitor uses fixed training views only. It starts at `--effgs_auto_start 30000`, samples up to `--effgs_probe_views 16` views every `--effgs_check_every 500` steps and keeps `--effgs_window 4` measurements. The absolute median pairwise PSNR slope must be at most `--effgs_slope_db_per_k 0.04` dB per 1,000 steps and the spread at most `--effgs_range_db 0.08` dB. A pruning event during monitoring clears the window. Tightening either tolerance generally delays stopping.
-
-Use `--effgs_max_iter` to set a hard cap in auto mode. The default of 0 leaves training uncapped. A cap exit is recorded separately from convergence. Use `--effgs_no_save_control` to skip the first probe export.
+</details>
 
 ## Acknowledgments and licensing
 
