@@ -68,7 +68,7 @@ data/
 └── urban_scene_3d/  # Residence, Sci-Art
 ```
 
-Download [Mip-NeRF 360](https://jonbarron.info/mipnerf360/) and the [Tanks & Temples and Deep Blending COLMAP data](https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/datasets/input/tandt_db.zip).
+See the [Mip-NeRF 360 project page](https://jonbarron.info/mipnerf360/) and the [3DGS data instructions for Tanks & Temples and Deep Blending](https://github.com/graphdeco-inria/gaussian-splatting#running).
 
 For **Building** and **Rubble**, download [Mill-19](https://github.com/cmusatyalab/mega-nerf#mill-19). For **Residence** and **Sci-Art**, use the [UrbanScene3D V1 photos](https://github.com/Linxius/UrbanScene3D#urbanscene3d-v1) and [Mega-NeRF camera poses](https://github.com/cmusatyalab/mega-nerf#urban-scene-3d).
 
@@ -118,9 +118,9 @@ Pass each option with a leading `--`.
 
 </details>
 
-## Acknowledgments and licensing
+## Acknowledgments
 
-This implementation builds on 3D Gaussian Splatting and FastGS, including the Compact Box rasterization rule. The repository retains its [MIT license](LICENSE) for original EffGS contributions. Inria-derived code is subject to the [Gaussian Splatting license](LICENSE_ORIGINAL.md). See the [FastGS license](licenses/FASTGS_LICENSE) and the licenses shipped with each extension.
+We thank the authors of [3D Gaussian Splatting](https://github.com/graphdeco-inria/gaussian-splatting) and [FastGS](https://github.com/fastgs/FastGS) for their work and open-source code, which helped us develop EffGS.
 
 ## Citation
 
