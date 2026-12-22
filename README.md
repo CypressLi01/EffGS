@@ -76,6 +76,8 @@ Follow [CityGaussian](https://github.com/Linketic/CityGaussian/blob/main/doc/dat
 
 ## Training and evaluation
 
+For scene-specific settings, refer to the [FastGS-Base](https://github.com/fastgs/FastGS/blob/main/train_base.sh) and [FastGS-Big](https://github.com/fastgs/FastGS/blob/main/train_big.sh) training scripts.
+
 To help ensure convergence, EffGS uses **Auto** by default to stop training once PSNR stabilizes on the training views.
 
 ### EffGS-Base
