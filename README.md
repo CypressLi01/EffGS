@@ -93,25 +93,6 @@ A single COLMAP reconstruction holds out sorted image indices 0, 8, 16, ... for 
 
 Use `-i images -r 4` for original images with explicit 4× downsampling, or `-i images_4 -r 1` for pre-resized inputs. The factor applies to the selected folder. The city preset keeps RGB data in host memory.
 
-## Scene presets
-
-The [scene preset](presets.py) key defaults to the directory name in lowercase. Pass `--scene garden` when using a renamed directory. Unknown keys use the common settings for the selected preset. Explicit options override the preset. Inspect the resolved configuration without importing CUDA extensions.
-
-```bash
-python train.py -s /data/garden --preset big --iterations 30000 --dry-run
-python train.py -s /data/flowers --dry-run
-```
-
-| FastGS option | EffGS option | Role |
-|---|---|---|
-| lowfeature_lr | effgs_dc_lr | DC color learning rate |
-| highfeature_lr | effgs_sh_lr | Higher-order SH learning-rate parameter, divided by 20 in Adam |
-| loss_thresh | effgs_error_threshold | Normalized pixel-error threshold |
-| grad_thresh | effgs_clone_grad | Cloning gradient gate |
-| grad_abs_thresh | effgs_split_grad | Splitting absolute-gradient gate |
-| dense | effgs_split_ratio | Base-scale boundary relative to scene extent |
-| mult | effgs_box_factor | Compact Box multiplier |
-
 ## Training and evaluation
 
 Run from the repository root. Use a separate empty output directory for each run.
