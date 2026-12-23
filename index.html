@@ -64,6 +64,18 @@
     <figure><img src="media/pipeline.png" alt="EffGS combines a multi-scale difference filter and pixel errors to score Gaussians for densification and pruning."></figure>
     <p>EffGS combines pixel errors with a Difference-of-Gaussians filter that changes over training. It updates density only for Gaussians that project into the sampled views and normalizes each densification score by the number of valid views. A learned scale factor adjusts each Gaussian’s spatial extent during optimization.</p>
   </section>
+  <section class="text" id="mill19">
+    <h2>Updated Mill-19 Results</h2>
+    <p>We optimized parts of the EffGS training code and introduced automatic stopping. On both scenes, the updated model improved all three metrics over the single-GPU EffGS results in our <a href="https://arxiv.org/abs/2609.39553">paper</a>. Both runs stopped at 46,000 steps on one RTX 4090.</p>
+    <table>
+      <caption>Paper → Updated EffGS · Mean scores over all held-out views</caption>
+      <thead><tr><th scope="col">Scene</th><th scope="col">PSNR (dB) ↑</th><th scope="col">SSIM ↑</th><th scope="col">LPIPS ↓</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Building</th><td>22.05 → <strong>22.09</strong></td><td>0.728 → <strong>0.767</strong></td><td>0.276 → <strong>0.271</strong></td></tr>
+        <tr><th scope="row">Rubble</th><td>25.31 → <strong>25.79</strong></td><td>0.783 → <strong>0.795</strong></td><td>0.282 → <strong>0.267</strong></td></tr>
+      </tbody>
+    </table>
+  </section>
   <section class="text" id="bibtex">
     <div class="heading"><h2>BibTeX</h2><button id="copy"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg><span>Copy</span></button></div>
     <pre><code>@article{li2026effgs,

@@ -81,6 +81,17 @@ p{color:#444e60;margin-top:12px}
 .text>h2{text-align:center;margin:50px 0 18px}
 .text p{font-size:18px;line-height:1.7}
 .text img{display:block;width:100%;margin:26px auto 22px}
+#mill19 table{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse;text-align:right;font-size:16px}
+#mill19 caption{text-align:left;margin:16px 0 8px;color:var(--muted);font-size:14px}
+#mill19 :is(th,td){padding:10px 12px;border-bottom:1px solid var(--rule)}
+#mill19 th:first-child{text-align:left}
+#mill19 thead{background:#f4f6f9}
+#mill19 strong{color:var(--blue)}
+@media(max-width:640px){
+#mill19 table{font-size:clamp(12px,3.2vw,14px)}
+#mill19 :is(th,td){padding:8px 3px}
+#mill19 strong{display:block}
+}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#28354c;background:#f4f6f9;padding:22px 24px;font:14px/1.65 ui-monospace,Menlo,monospace;border-radius:9px;margin-top:18px}
 footer{text-align:center;font-size:14px;color:var(--muted);padding:60px 0 40px}
 @media (max-width:960px){
