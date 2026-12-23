@@ -47,20 +47,14 @@ EffGS improves the quality-efficiency trade-off of 3D Gaussian Splatting through
 
 ## Updated Mill-19 results
 
-We optimized parts of the EffGS training code and introduced automatic stopping.
-On both Mill-19 scenes, the updated implementation achieved higher PSNR and SSIM
-and lower LPIPS than the single-GPU EffGS results in our [paper](https://arxiv.org/abs/2609.39553).
+We optimized the EffGS training scripts for large-scale scene reconstruction.
 
 | Scene | EffGS | PSNR (dB) ↑ | SSIM ↑ | LPIPS ↓ |
 |---|---|---:|---:|---:|
 | Building | Paper | 22.05 | 0.728 | 0.276 |
-| Building | Updated (Auto) | **22.09** | **0.767** | **0.271** |
+| Building | Updated | **22.09** | **0.767** | **0.271** |
 | Rubble | Paper | 25.31 | 0.783 | 0.282 |
-| Rubble | Updated (Auto) | **25.79** | **0.795** | **0.267** |
-
-Both updated runs used a single RTX 4090 and stopped at 46,000 steps.
-We report mean scores over all held-out views at 1152 × 864 resolution
-(20 for Building and 21 for Rubble).
+| Rubble | Updated | **25.79** | **0.795** | **0.267** |
 
 ## Installation
 
