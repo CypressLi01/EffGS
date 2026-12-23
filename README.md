@@ -45,9 +45,9 @@ EffGS improves the quality-efficiency trade-off of 3D Gaussian Splatting through
 - **[2026-12]** Our paper was accepted at **ICLR 2027**.
 - **[2026-10-01]** We released the [paper on arXiv](https://arxiv.org/abs/2609.39553).
 
-## Updated Mill-19 results
+## Optimizations for Large-Scale Scenes
 
-We optimized the EffGS training scripts for large-scale scene reconstruction.
+We made several optimizations across the EffGS codebase for large-scale scene reconstruction. We evaluated the updated implementation on Mill-19.
 
 | Scene | EffGS | PSNR (dB) ↑ | SSIM ↑ | LPIPS ↓ |
 |---|---|---:|---:|---:|
