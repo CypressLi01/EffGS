@@ -65,8 +65,8 @@
     <p>EffGS combines pixel errors with a Difference-of-Gaussians filter that changes over training. It updates density only for Gaussians that project into the sampled views and normalizes each densification score by the number of valid views. A learned scale factor adjusts each Gaussian’s spatial extent during optimization.</p>
   </section>
   <section class="text" id="mill19">
-    <h2>Updated Mill-19 Results</h2>
-    <p>We optimized the EffGS training scripts for large-scale scene reconstruction.</p>
+    <h2>Optimizations for Large-Scale Scenes</h2>
+    <p>We made several optimizations across the EffGS codebase for large-scale scene reconstruction. We evaluated the updated implementation on Mill-19.</p>
     <table>
       <caption>Paper → Updated EffGS · Mean scores over all held-out views</caption>
       <thead><tr><th scope="col">Scene</th><th scope="col">PSNR (dB) ↑</th><th scope="col">SSIM ↑</th><th scope="col">LPIPS ↓</th></tr></thead>
