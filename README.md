@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="https://arxiv.org/abs/2609.39553"><strong>Paper</strong></a> |
-  <a href="https://github.com/CypressLi01/EffGS"><strong>Project Page</strong></a>
+  <a href="https://cypressli01.github.io/EffGS/"><strong>Project Page</strong></a>
 </p>
 
 <p align="center">
@@ -44,6 +44,23 @@ EffGS improves the quality-efficiency trade-off of 3D Gaussian Splatting through
 - **[2026-12-23]** We released the EffGS code.
 - **[2026-12]** Our paper was accepted at **ICLR 2027**.
 - **[2026-10-01]** We released the [paper on arXiv](https://arxiv.org/abs/2609.39553).
+
+## Updated Mill-19 results
+
+We optimized parts of the EffGS training code and introduced automatic stopping.
+On both Mill-19 scenes, the updated implementation achieved higher PSNR and SSIM
+and lower LPIPS than the single-GPU EffGS results in our [paper](https://arxiv.org/abs/2609.39553).
+
+| Scene | EffGS | PSNR (dB) ↑ | SSIM ↑ | LPIPS ↓ |
+|---|---|---:|---:|---:|
+| Building | Paper | 22.05 | 0.728 | 0.276 |
+| Building | Updated (Auto) | **22.09** | **0.767** | **0.271** |
+| Rubble | Paper | 25.31 | 0.783 | 0.282 |
+| Rubble | Updated (Auto) | **25.79** | **0.795** | **0.267** |
+
+Both updated runs used a single RTX 4090 and stopped at 46,000 steps.
+We report mean scores over all held-out views at 1152 × 864 resolution
+(20 for Building and 21 for Rubble).
 
 ## Installation
 
